@@ -775,20 +775,26 @@ Hero merupakan komponen paling branded.
 Current concept:
 
 ```text
-Gedung Falya
+Satu foto penuh: hampers nasi liwet (terbuka + tertutup)
 ↓
-Falya menggoreng Risol
+Headline
 ↓
-Risol diangkat
-↓
-Risol hangat disajikan
-↓
-Saus merah
+CTA: Order (WhatsApp) + Menu Paket Nasi Liwet
 ```
+
+Foto berbeda untuk tiap layar (`components/home/HomeHero.tsx`):
+
+```text
+Desktop / landscape → 16:9, teks di kiri
+Tablet portrait     → 3:4, teks di atas
+Mobile              → 9:16, teks di atas
+```
+
+Teks dan CTA tidak boleh menutupi makanan. Jangan gunakan video atau animasi scroll di hero.
 
 Hero harus membuat visitor berpikir:
 
-> **“Wah, risolnya kelihatan enak.”**
+> **“Wah, makanannya kelihatan enak.”**
 
 bukan:
 
@@ -800,19 +806,19 @@ bukan:
 
 Headline pendek.
 
-Contoh direction:
+Current:
 
-> **Risol Renyah, Bikin Nagih.**
+> **Hampers Spesial, Penuh Cita Rasa**
 
 Supporting:
 
-> Risol Mayo, Nasi Liwet, dan berbagai pilihan untuk menemani hari dan acara kamu.
+> Hampers nasi liwet lengkap dengan ayam bakar, sambal dan lalapan.
 
 CTA:
 
 ```text
-[ Pesan Sekarang ]
-[ Lihat Menu ]
+[ (logo WhatsApp) Order ]
+[ Menu Paket Nasi Liwet ]
 ```
 
 Jangan membuat headline terlalu panjang.
