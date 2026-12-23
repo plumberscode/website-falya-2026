@@ -10,17 +10,25 @@ import FaqAccordionItem from "@/components/menu/FaqAccordionItem";
 
 const LIWET_ITEM_CATEGORIES = ["liwet-ayam", "liwet-nila", "liwet-tampah"];
 
+// Hampers ditampilkan paling atas karena hero homepage mengarah ke sini.
+// Dikenali dari nama, sebab id menu dari admin dibuat otomatis.
+const isHampers = (item: MenuItem) => /hampers/i.test(item.name);
+
 export default function NasiLiwetPageClient({ items }: { items: MenuItem[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("semua");
 
   const filteredLiwet = useMemo(() => {
     if (!items || !Array.isArray(items)) return [];
-    return items.filter((item) => {
+    const filtered = items.filter((item) => {
       if (selectedCategory === "semua") {
         return LIWET_ITEM_CATEGORIES.includes(item.category);
       }
       return item.category === selectedCategory;
     });
+    return [
+      ...filtered.filter(isHampers),
+      ...filtered.filter((item) => !isHampers(item)),
+    ];
   }, [items, selectedCategory]);
 
   return (
