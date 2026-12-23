@@ -21,7 +21,7 @@ import { FALYA_CONTACT } from "@/lib/data/menuData";
 export default function Navbar() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
-  // true  = user has scrolled past the scrollytelling zone (or is on a non-home page)
+  // true  = user has started scrolling the hero (or is on a non-home page)
   const [pastHero, setPastHero] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   // ISR regeneration of "/" renders with pathname "/index" (Next 16), so
@@ -50,24 +50,21 @@ export default function Navbar() {
       return;
     }
 
-    const heroSection = document.querySelector<HTMLElement>(
-      "[data-scrollytelling]",
-    );
-    if (!heroSection) {
+    const heroTop = document.querySelector<HTMLElement>("[data-hero-top]");
+    if (!heroTop) {
       setPastHero(false);
       return;
     }
 
-    // Derive "scrolled past hero" straight from actual layout geometry
-    // instead of reconstructing it from window.scrollY — immune to browser
-    // scroll-restoration on reload, Lenis timing, and hero height changes
-    // (e.g. slow-connection mode collapsing it from h-[450vh] to h-screen),
-    // all of which previously raced the scrollY-based heuristic.
+    // Observe a navbar-height marker at the top of the hero, so the navbar
+    // turns solid as soon as the hero photo slides underneath it (white links
+    // are unreadable over the light bamboo). Based on layout geometry rather
+    // than window.scrollY — immune to scroll-restoration and Lenis timing.
     const observer = new IntersectionObserver(
       ([entry]) => setPastHero(!entry.isIntersecting),
       { threshold: 0 },
     );
-    observer.observe(heroSection);
+    observer.observe(heroTop);
 
     return () => observer.disconnect();
   }, [isHome]);
@@ -84,8 +81,8 @@ export default function Navbar() {
   const isLightNav =
     !mobileMenuOpen && !pastHero && isHome;
 
-  // On homepage: fully transparent (no background) while the scrollytelling
-  // hero is still playing, solid white only once it's scrolled past.
+  // On homepage: fully transparent (no background) at the top of the hero,
+  // solid white once the visitor starts scrolling.
   const headerBg = mobileMenuOpen
     ? "bg-white/90 backdrop-blur-md shadow-[0_1px_20px_rgba(36,27,24,0.07)] py-3"
     : pastHero
