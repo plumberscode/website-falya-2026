@@ -10,7 +10,7 @@ import {
   MoveRight,
   MessageCircle,
 } from "lucide-react";
-import CanvasSequenceScroller from "@/components/scrollytelling/CanvasSequenceScroller";
+import HomeHero from "@/components/home/HomeHero";
 import BestSellerSlider from "@/components/menu/BestSellerSlider";
 import TestimonialSlider from "@/components/testimonials/TestimonialSlider";
 import { Button } from "@/components/ui/button";
@@ -44,26 +44,8 @@ export default async function HomePage() {
 
   return (
     <main className="w-full bg-[#fdfbfc] text-[#241b18] min-h-screen">
-      {/* Preload frame pertama hero (LCP): diunduh paralel dengan JS */}
-      <link
-        rel="preload"
-        as="image"
-        href="/videos/frames-mobile/frame_0001.avif"
-        type="image/avif"
-        media="(max-width: 767px)"
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        as="image"
-        href="/videos/frames-desktop/frame_0001.avif"
-        type="image/avif"
-        media="(min-width: 768px)"
-        fetchPriority="high"
-      />
-
-      {/* 1. HERO ANIMATED SCROLL SECTION */}
-      <CanvasSequenceScroller totalFrames={300} fps={15} totalDuration={20} />
+      {/* 1. HERO */}
+      <HomeHero />
 
       {/* 2. BEST SELLER SECTION */}
       <section className="py-20 sm:py-24 bg-[#ffffff]">
