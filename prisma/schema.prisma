@@ -34,9 +34,12 @@ model Post {
 
 model User {
   id        String   @id @default(cuid())
+  // Email, atau username biasa seperti "kasir". Selalu huruf kecil.
   email     String   @unique
   password  String // Akan disimpan dalam bentuk hash
   name      String?
+  // "admin" | "kasir". Kasir hanya bisa memakai /admin/voucher, lihat lib/auth.ts.
+  role      String   @default("admin")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -303,7 +306,7 @@ model GameVoucher {
   createdAt   DateTime  @default(now())
   expiresAt   DateTime
   redeemedAt  DateTime?
-  // Email admin yang menandai.
+  // Email atau username akun yang menandai.
   redeemedBy  String?
   // Terisi kalau pemain menukarnya dengan hadiah yang lebih tinggi.
   replacedAt  DateTime?

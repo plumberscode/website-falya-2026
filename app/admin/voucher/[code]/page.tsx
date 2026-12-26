@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import type { GameVoucher } from "@prisma/client";
 import { RedeemButton } from "@/components/admin/VoucherControls";
 import { MissingTable, StatusBadge, VoucherShell } from "@/components/admin/VoucherShell";
-import { getAdminSession } from "@/lib/auth";
+import { getStaffSession } from "@/lib/auth";
 import {
   displayPhone,
   formatDateTime,
@@ -29,7 +29,8 @@ export default async function AdminVoucherDetailPage({
   params: Promise<{ code: string }>;
 }) {
   const code = normalizeCode(decodeURIComponent((await params).code));
-  if (!(await getAdminSession())) redirect(`/admin/login?next=/admin/voucher/${code}`);
+  const session = await getStaffSession();
+  if (!session) redirect(`/admin/login?next=/admin/voucher/${code}`);
 
   let voucher: GameVoucher | null;
   try {
@@ -37,7 +38,7 @@ export default async function AdminVoucherDetailPage({
   } catch (error) {
     if (!isMissingTable(error)) throw error;
     return (
-      <VoucherShell code={code}>
+      <VoucherShell code={code} role={session.role}>
         <MissingTable />
       </VoucherShell>
     );
@@ -45,7 +46,7 @@ export default async function AdminVoucherDetailPage({
 
   if (!voucher) {
     return (
-      <VoucherShell code={code}>
+      <VoucherShell code={code} role={session.role}>
         <Card tone="bad" headline="Kode tidak ditemukan">
           <p className="text-sm">
             {code} tidak pernah dibuat oleh game. Periksa lagi ketikannya. Kalau sudah benar, jangan
@@ -58,7 +59,7 @@ export default async function AdminVoucherDetailPage({
 
   const status = voucherStatus(voucher);
   return (
-    <VoucherShell code={code}>
+    <VoucherShell code={code} role={session.role}>
       <Card tone={status === "active" ? "good" : "bad"} headline={HEADLINES[status]}>
         <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 text-sm mb-6">
           <Row label="Hadiah" strong>
@@ -96,7 +97,7 @@ export default async function AdminVoucherDetailPage({
         href="/admin/voucher"
         className="inline-flex items-center min-h-11 mt-4 text-sm font-semibold text-[#a82868]"
       >
-        Lihat semua voucher
+        {session.role === "kasir" ? "Cek kode lain" : "Lihat semua voucher"}
       </Link>
     </VoucherShell>
   );

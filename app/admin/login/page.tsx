@@ -28,7 +28,7 @@ export default function AdminLoginPage() {
       const next = new URLSearchParams(window.location.search).get("next") ?? "";
       router.push(/^\/admin(\/[\w-]+)*$/.test(next) ? next : "/admin");
     } else {
-      setError(res.error || "Login gagal. Periksa kembali email dan password Anda.");
+      setError(res.error || "Login gagal. Periksa kembali email atau username dan password Anda.");
     }
   };
 
@@ -55,11 +55,14 @@ export default function AdminLoginPage() {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">Email Address</label>
+            <label className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">Email atau username</label>
             <div className="relative">
               <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
               <input
-                type="email"
+                type="text"
+                autoCapitalize="none"
+                autoComplete="username"
+                spellCheck={false}
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
