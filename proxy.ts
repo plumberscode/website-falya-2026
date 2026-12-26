@@ -27,7 +27,12 @@ export async function proxy(req: NextRequest) {
 
   try {
     // Verifikasi validitas JWT token
-    await jwtVerify(sessionCookie, key, { algorithms: ["HS256"] });
+    const { payload } = await jwtVerify(sessionCookie, key, { algorithms: ["HS256"] });
+    // Kasir hanya punya halaman cek voucher. Ini cuma mengarahkan halaman;
+    // datanya sendiri dijaga getAdminSession/getStaffSession di lib/auth.ts.
+    if (payload.role === "kasir" && !/^\/admin\/voucher(\/|$)/.test(pathname)) {
+      return NextResponse.redirect(new URL("/admin/voucher", req.url));
+    }
     return NextResponse.next();
   } catch (error) {
     // Jika token tidak valid / kadaluarsa, arahkan ke login dan bersihkan cookie

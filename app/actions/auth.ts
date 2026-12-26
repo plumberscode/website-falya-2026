@@ -24,10 +24,10 @@ export async function loginAction(rawEmail: string, pass: string) {
             name: "Admin Falya",
           },
         });
-        await setAdminSession(newUser.id);
+        await setAdminSession(newUser.id, newUser.role);
         return { success: true };
       }
-      return { success: false, error: "Email tidak terdaftar sebagai Admin." };
+      return { success: false, error: "Email atau username tidak terdaftar." };
     }
 
     const isValid = await bcrypt.compare(pass, user.password);
@@ -35,7 +35,7 @@ export async function loginAction(rawEmail: string, pass: string) {
       return { success: false, error: "Password salah. Silakan coba lagi." };
     }
 
-    await setAdminSession(user.id);
+    await setAdminSession(user.id, user.role);
     return { success: true };
   } catch (error) {
     console.error("Login error:", error);

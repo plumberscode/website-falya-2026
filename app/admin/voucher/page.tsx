@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { GameVoucher } from "@prisma/client";
 import { MissingTable, StatusBadge, VoucherShell } from "@/components/admin/VoucherShell";
-import { getAdminSession } from "@/lib/auth";
+import { getStaffSession } from "@/lib/auth";
 import {
   displayPhone,
   formatDateTime,
@@ -19,10 +19,23 @@ export default async function AdminVoucherPage({
 }: {
   searchParams: Promise<{ kode?: string | string[] }>;
 }) {
-  if (!(await getAdminSession())) redirect("/admin/login?next=/admin/voucher");
+  const session = await getStaffSession();
+  if (!session) redirect("/admin/login?next=/admin/voucher");
   const { kode } = await searchParams;
   if (typeof kode === "string" && kode.trim()) {
     redirect(`/admin/voucher/${encodeURIComponent(normalizeCode(kode))}`);
+  }
+
+  // Kasir hanya mengecek kode yang dibawa pembeli, bukan membaca daftar nama
+  // dan nomor WhatsApp semua pemain.
+  if (session.role === "kasir") {
+    return (
+      <VoucherShell role={session.role}>
+        <p className="text-sm text-[#665b56] max-w-md">
+          Ketik kode voucher dari pembeli, lalu tekan Cek.
+        </p>
+      </VoucherShell>
+    );
   }
 
   let vouchers: GameVoucher[];
@@ -37,14 +50,14 @@ export default async function AdminVoucherPage({
   } catch (error) {
     if (!isMissingTable(error)) throw error;
     return (
-      <VoucherShell>
+      <VoucherShell role={session.role}>
         <MissingTable />
       </VoucherShell>
     );
   }
 
   return (
-    <VoucherShell>
+    <VoucherShell role={session.role}>
       <h2 className="text-lg font-bold">Voucher terbaru</h2>
       <p className="text-sm text-[#665b56] mb-4">
         {total} voucher dibuat, {redeemed} sudah dipakai.

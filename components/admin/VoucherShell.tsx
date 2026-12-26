@@ -3,10 +3,19 @@ import { Search } from "lucide-react";
 import { AdminTabs } from "@/components/admin/admin-tabs";
 import { LogoutButton } from "@/components/admin/VoucherControls";
 import { Button } from "@/components/ui/button";
+import type { StaffSession } from "@/lib/auth";
 import type { VoucherStatus } from "@/lib/game/admin";
 
 /** Kerangka bersama /admin/voucher dan /admin/voucher/[code]. */
-export function VoucherShell({ children, code }: { children: ReactNode; code?: string }) {
+export function VoucherShell({
+  children,
+  code,
+  role,
+}: {
+  children: ReactNode;
+  code?: string;
+  role: StaffSession["role"];
+}) {
   return (
     <div className="w-full bg-[#fdfbfc] text-[#241b18] min-h-screen pt-28 pb-24">
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
@@ -17,7 +26,7 @@ export function VoucherShell({ children, code }: { children: ReactNode; code?: s
           </div>
           <LogoutButton />
         </div>
-        <AdminTabs active="voucher" />
+        {role === "admin" && <AdminTabs active="voucher" />}
         <form action="/admin/voucher" className="flex gap-2 max-w-md mb-8">
           <label className="flex-1">
             <span className="block text-sm font-semibold mb-1.5">Kode voucher</span>
