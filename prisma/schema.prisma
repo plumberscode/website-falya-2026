@@ -270,3 +270,41 @@ model MenuItem {
 
   @@index([category])
 }
+
+// Voucher dari game /game. Satu baris = satu kode yang benar-benar diberikan;
+// permainan biasa tidak dicatat. Ditulis HANYA oleh app/api/game/claim setelah
+// server memutar ulang permainannya, dan oleh app/actions/voucher.ts saat admin
+// menandai kode sudah dipakai. SQL pembuatan tabel:
+// prisma/sql/2026-12-26-game-voucher.sql
+model GameVoucher {
+  id          String    @id @default(cuid())
+  // "FALYA-7K3QX"
+  code        String    @unique
+  // Id tiket permainan: satu permainan hanya bisa ditukar satu kali.
+  ticketId    String    @unique
+  score       Int
+  // Hadiah disalin apa adanya supaya voucher lama tidak ikut berubah kalau
+  // daftar hadiah di lib/game/rewards.ts diganti.
+  rewardScore Int
+  rewardName  String
+  minPurchase Int
+  playerName  String
+  // Dinormalkan, "62812...".
+  phone       String
+  // Sama dengan `phone` selama voucher aktif, null setelah dipakai, diganti,
+  // atau kedaluwarsa. Unik, jadi database sendiri yang menjamin satu nomor
+  // hanya punya satu voucher aktif.
+  activePhone String?   @unique
+  // Hash IP, untuk membatasi klaim massal.
+  ipHash      String
+  createdAt   DateTime  @default(now())
+  expiresAt   DateTime
+  redeemedAt  DateTime?
+  // Email admin yang menandai.
+  redeemedBy  String?
+  // Terisi kalau pemain menukarnya dengan hadiah yang lebih tinggi.
+  replacedAt  DateTime?
+
+  @@index([createdAt])
+  @@index([ipHash, createdAt])
+}

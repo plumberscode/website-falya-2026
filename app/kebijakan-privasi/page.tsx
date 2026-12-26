@@ -114,13 +114,25 @@ export default function KebijakanPrivasiPage() {
           <p>Aplikasi ini ditujukan untuk karyawan dewasa dan tidak ditujukan untuk anak-anak.</p>
         </section>
 
+        <section id="game" className="space-y-2 scroll-mt-28">
+          <h2 className="text-xl font-bold">7. Game Falya Terbang</h2>
+          <p>
+            Game di falyarisol.com/game bisa dimainkan tanpa mengisi data apa pun. Skor terbaik
+            hanya disimpan di perangkat pemain. Jika pemain mengambil voucher, website menyimpan
+            nama, nomor WhatsApp, skor, dan kode acak dari alamat internet (IP) pemain. Data ini
+            dipakai untuk memastikan voucher sah dan mencegah penyalahgunaan, dan disimpan di
+            basis data website yang terpisah dari Falya Hub. Penghapusan data dapat diminta
+            melalui kontak di bawah.
+          </p>
+        </section>
+
         <section className="space-y-2">
-          <h2 className="text-xl font-bold">7. Perubahan kebijakan</h2>
+          <h2 className="text-xl font-bold">8. Perubahan kebijakan</h2>
           <p>Perubahan akan dipublikasikan di halaman ini dengan tanggal berlaku yang diperbarui.</p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-xl font-bold">8. Kontak</h2>
+          <h2 className="text-xl font-bold">9. Kontak</h2>
           <p>
             Falya Risol Mayo — {FALYA_CONTACT.address}.
             <br />

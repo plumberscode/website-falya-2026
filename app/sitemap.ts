@@ -89,6 +89,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/game`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       // Konten FAQ ada di kode (bukan database) -- tidak ada tanggal
       // perubahan yang bisa dipercaya, jadi lastModified sengaja dikosongkan.
       url: `${baseUrl}/faq`,

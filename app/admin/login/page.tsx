@@ -23,7 +23,10 @@ export default function AdminLoginPage() {
     setIsLoading(false);
 
     if (res.success) {
-      router.push("/admin");
+      // Hanya path di dalam /admin, supaya ?next= tidak bisa dipakai untuk
+      // mengarahkan admin ke situs lain.
+      const next = new URLSearchParams(window.location.search).get("next") ?? "";
+      router.push(/^\/admin(\/[\w-]+)*$/.test(next) ? next : "/admin");
     } else {
       setError(res.error || "Login gagal. Periksa kembali email dan password Anda.");
     }
