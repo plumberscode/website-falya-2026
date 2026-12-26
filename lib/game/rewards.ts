@@ -7,7 +7,7 @@ export const REWARDS: readonly Reward[] = [
   { score: 35, name: "1 Risol Mozza", minPurchase: 100_000 },
 ];
 
-export const VOUCHER_DAYS = 14;
+export const VOUCHER_DAYS = 3;
 
 /** Hadiah tertinggi untuk skor ini. */
 export function rewardFor(score: number): Reward | null {

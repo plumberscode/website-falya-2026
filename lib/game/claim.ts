@@ -9,7 +9,7 @@ const MAX_PER_IP_PER_DAY = 40; // longgar: satu IP operator seluler dipakai bany
 const newCode = () =>
   `FALYA-${Array.from({ length: 5 }, () => CODE_LETTERS[randomInt(CODE_LETTERS.length)]).join("")}`;
 
-/** Akhir hari ke-14 dalam waktu Balikpapan (WITA, UTC+8). */
+/** Akhir hari ke-VOUCHER_DAYS setelah klaim, dalam waktu Balikpapan (WITA, UTC+8). */
 function expiry(now: Date) {
   const wita = new Date(now.getTime() + (VOUCHER_DAYS * 24 + 8) * 60 * 60 * 1000);
   return new Date(
