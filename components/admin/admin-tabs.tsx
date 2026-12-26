@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { UtensilsCrossed, BookOpen, SearchCheck, Bot, LucideIcon } from "lucide-react";
+import { UtensilsCrossed, BookOpen, SearchCheck, Bot, Ticket, LucideIcon } from "lucide-react";
 
 /**
  * Tab switcher bersama untuk semua halaman /admin/*. Sebelumnya blok JSX ini
@@ -11,7 +11,7 @@ import { UtensilsCrossed, BookOpen, SearchCheck, Bot, LucideIcon } from "lucide-
  * mengedit blok yang sama di banyak file sekaligus.
  */
 
-export type AdminTabKey = "menu" | "blog" | "seo" | "agents";
+export type AdminTabKey = "menu" | "blog" | "seo" | "agents" | "voucher";
 
 interface Tab {
   key: AdminTabKey;
@@ -25,6 +25,7 @@ const TABS: Tab[] = [
   { key: "blog", href: "/admin/blog", label: "Artikel Blog", icon: BookOpen },
   { key: "seo", href: "/admin/seo", label: "Audit SEO", icon: SearchCheck },
   { key: "agents", href: "/admin/agents", label: "Agent Dashboard", icon: Bot },
+  { key: "voucher", href: "/admin/voucher", label: "Voucher Game", icon: Ticket },
 ];
 
 interface AdminTabsProps {

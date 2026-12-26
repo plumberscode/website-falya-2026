@@ -13,11 +13,16 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // Setelah login, kembalikan admin ke halaman yang tadi dibuka (penting untuk
+  // tautan cek voucher dari WhatsApp).
+  const loginUrl = new URL("/admin/login", req.url);
+  if (pathname !== "/admin") loginUrl.searchParams.set("next", pathname);
+
   // Cek cookie sesi admin
   const sessionCookie = req.cookies.get("admin_session")?.value;
 
   if (!sessionCookie) {
-    return NextResponse.redirect(new URL("/admin/login", req.url));
+    return NextResponse.redirect(loginUrl);
   }
 
   try {
@@ -26,7 +31,7 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next();
   } catch (error) {
     // Jika token tidak valid / kadaluarsa, arahkan ke login dan bersihkan cookie
-    const response = NextResponse.redirect(new URL("/admin/login", req.url));
+    const response = NextResponse.redirect(loginUrl);
     response.cookies.delete("admin_session");
     return response;
   }
