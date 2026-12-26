@@ -1,6 +1,7 @@
-import type { NextRequest } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { claimVoucher } from "@/lib/game/claim";
-import { normalizePhone, rewardFor } from "@/lib/game/rewards";
+import { markClaimed, readDevice } from "@/lib/game/device";
+import { formatDate, normalizePhone, rewardFor } from "@/lib/game/rewards";
 import { parseRunLog, replay } from "@/lib/game/sim";
 import { readTicket } from "@/lib/game/ticket";
 import { clientIp } from "@/lib/member/dashboard";
@@ -12,10 +13,6 @@ const CLOCK_SLACK_SECONDS = 1;
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
 const MESSAGES = {
-  ACTIVE_VOUCHER: [
-    409,
-    "Nomor ini masih punya voucher aktif. Pakai dulu, atau raih skor hadiah yang lebih tinggi.",
-  ],
   TICKET_USED: [409, "Permainan ini sudah ditukar voucher. Main lagi, yuk!"],
   RATE_LIMITED: [429, "Terlalu banyak klaim dari jaringan ini. Coba lagi besok, ya."],
 } as const;
@@ -46,6 +43,11 @@ export async function POST(request: NextRequest) {
   const log = parseRunLog(body.log);
   if (!ticket || !log) return fail(400, "Permainan ini sudah kedaluwarsa. Main lagi, yuk!");
 
+  const deviceHash = readDevice(request);
+  if (deviceHash !== ticket.device) {
+    return fail(400, "Browser ini memblokir cookie, jadi voucher belum bisa dibuat.");
+  }
+
   const { score, seconds } = replay(ticket.seed, log);
   const elapsed = (Date.now() - ticket.issuedAt) / 1000;
   const reward = rewardFor(score);
@@ -61,8 +63,20 @@ export async function POST(request: NextRequest) {
       playerName,
       phone,
       ip: clientIp(request.headers),
+      deviceHash,
     });
-    if (result.ok) return Response.json(result.voucher);
+    if (result.ok) {
+      return markClaimed(NextResponse.json({ voucher: result.voucher, limit: result.limit }));
+    }
+    if (result.error === "LIMITED") {
+      const { limit, deviceLimit } = result;
+      const date = formatDate(limit.until);
+      const error =
+        limit.above === null
+          ? `Voucher minggu ini sudah diambil. Bisa ambil lagi mulai ${date}.`
+          : `Masih ada voucher aktif. Raih hadiah yang lebih tinggi untuk menukarnya, atau ambil lagi mulai ${date}.`;
+      return NextResponse.json({ error, limit: deviceLimit }, { status: 409 });
+    }
     const [status, message] = MESSAGES[result.error];
     return fail(status, message);
   } catch (error) {

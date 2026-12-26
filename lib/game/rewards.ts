@@ -8,6 +8,25 @@ export const REWARDS: readonly Reward[] = [
 ];
 
 export const VOUCHER_DAYS = 3;
+/** Satu HP dan satu nomor WhatsApp hanya bisa mengambil satu voucher tiap sekian hari. */
+export const CLAIM_EVERY_DAYS = 7;
+
+/** Batas yang sedang berlaku untuk sebuah HP atau nomor. */
+export type ClaimLimit = {
+  /** Bisa mengambil voucher baru mulai saat ini (pukul 00.00 WITA). */
+  until: string;
+  /**
+   * Skor hadiah voucher yang masih aktif. Hadiah di atasnya boleh menukar
+   * voucher itu. Null kalau vouchernya sudah dipakai atau kedaluwarsa.
+   */
+  above: number | null;
+};
+
+export const isLimited = (limit: ClaimLimit | null): limit is ClaimLimit =>
+  !!limit && new Date(limit.until) > new Date();
+
+export const canClaim = (reward: Reward, limit: ClaimLimit | null) =>
+  !isLimited(limit) || (limit.above !== null && reward.score > limit.above);
 
 /** Hadiah tertinggi untuk skor ini. */
 export function rewardFor(score: number): Reward | null {

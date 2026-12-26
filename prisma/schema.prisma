@@ -275,7 +275,7 @@ model MenuItem {
 // permainan biasa tidak dicatat. Ditulis HANYA oleh app/api/game/claim setelah
 // server memutar ulang permainannya, dan oleh app/actions/voucher.ts saat admin
 // menandai kode sudah dipakai. SQL pembuatan tabel:
-// prisma/sql/2026-12-26-game-voucher.sql
+// prisma/sql/ (jalankan berurutan sesuai nama berkas)
 model GameVoucher {
   id          String    @id @default(cuid())
   // "FALYA-7K3QX"
@@ -297,6 +297,9 @@ model GameVoucher {
   activePhone String?   @unique
   // Hash IP, untuk membatasi klaim massal.
   ipHash      String
+  // Hash nomor acak di cookie HP pemain (lib/game/device.ts), untuk batas satu
+  // voucher per HP per minggu. Null pada voucher sebelum aturan itu ada.
+  deviceHash  String?
   createdAt   DateTime  @default(now())
   expiresAt   DateTime
   redeemedAt  DateTime?
@@ -307,4 +310,6 @@ model GameVoucher {
 
   @@index([createdAt])
   @@index([ipHash, createdAt])
+  @@index([deviceHash, createdAt])
+  @@index([phone, createdAt])
 }

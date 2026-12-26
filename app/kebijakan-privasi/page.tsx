@@ -119,7 +119,8 @@ export default function KebijakanPrivasiPage() {
           <p>
             Game di falyarisol.com/game bisa dimainkan tanpa mengisi data apa pun. Skor terbaik
             hanya disimpan di perangkat pemain. Jika pemain mengambil voucher, website menyimpan
-            nama, nomor WhatsApp, skor, dan kode acak dari alamat internet (IP) pemain. Data ini
+            nama, nomor WhatsApp, skor, serta kode acak dari alamat internet (IP) dan cookie
+            browser pemain. Cookie itu mengenali HP yang sama saat klaim berikutnya. Data ini
             dipakai untuk memastikan voucher sah dan mencegah penyalahgunaan, dan disimpan di
             basis data website yang terpisah dari Falya Hub. Penghapusan data dapat diminta
             melalui kontak di bawah.

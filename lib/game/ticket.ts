@@ -24,18 +24,21 @@ function gameKey(): Buffer | null {
 
 const sign = (body: string, key: Buffer) => createHmac("sha256", key).update(body).digest();
 
-export function issueTicket(): { ticket: string; seed: number } | null {
+/** Tiket terikat ke satu HP, jadi menghapus cookie setelah main tidak menolong. */
+export function issueTicket(device: string): { ticket: string; seed: number } | null {
   const key = gameKey();
   if (!key) {
     console.error("JWT_SECRET_KEY belum di-set: voucher game tidak aktif.");
     return null;
   }
   const seed = randomInt(2 ** 32);
-  const body = [SIM_VERSION, randomBytes(9).toString("base64url"), seed, Date.now()].join(".");
+  const body = [SIM_VERSION, randomBytes(9).toString("base64url"), seed, Date.now(), device].join(
+    ".",
+  );
   return { ticket: `${body}.${sign(body, key).toString("base64url")}`, seed };
 }
 
-export type Ticket = { id: string; seed: number; issuedAt: number };
+export type Ticket = { id: string; seed: number; issuedAt: number; device: string };
 
 export function readTicket(ticket: unknown): Ticket | null {
   const key = gameKey();
@@ -45,7 +48,8 @@ export function readTicket(ticket: unknown): Ticket | null {
   const given = Buffer.from(ticket.slice(cut + 1), "base64url");
   const expected = sign(body, key);
   if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
-  const [version, id, seed, issuedAt] = body.split(".");
+  const [version, id, seed, issuedAt, device] = body.split(".");
   if (Number(version) !== SIM_VERSION || Date.now() - Number(issuedAt) > MAX_AGE_MS) return null;
-  return { id, seed: Number(seed), issuedAt: Number(issuedAt) };
+  if (!device) return null;
+  return { id, seed: Number(seed), issuedAt: Number(issuedAt), device };
 }
