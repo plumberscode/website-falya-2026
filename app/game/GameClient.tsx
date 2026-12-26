@@ -95,6 +95,9 @@ export default function GameClient({ fontClass, fontFamily, images }: Props) {
       takeTicket() {
         const taken = ticket;
         ticket = null;
+        // Siapkan tiket berikutnya selagi main, supaya pemain yang langsung
+        // main lagi di jaringan lambat tetap bisa mendapat voucher.
+        loadTicket();
         return taken;
       },
       canTapToRestart: () => !claimableRef.current,
@@ -165,7 +168,9 @@ export default function GameClient({ fontClass, fontFamily, images }: Props) {
   }
 
   const reward = claimable ? rewardFor(claimable.score) : null;
-  const upcoming = over ? nextReward(over.score) : null;
+  const upcoming = over ? nextReward(Math.max(over.score, claimable?.score ?? 0)) : null;
+  /** Hadiah di panel berasal dari permainan sebelumnya, bukan yang barusan. */
+  const earlier = !!reward && over?.ticket !== claimable?.ticket;
   const restart = () => gameRef.current?.restart();
 
   return (
@@ -203,7 +208,7 @@ export default function GameClient({ fontClass, fontFamily, images }: Props) {
             <Buttons />
             {view === "score" && (
               <div role="status">
-                <h2>{reward ? "Kamu dapat hadiah!" : "Ceprot!"}</h2>
+                <h2>{earlier ? "Hadiahmu menunggu" : reward ? "Kamu dapat hadiah!" : "Ceprot!"}</h2>
                 <p>
                   {reward
                     ? `${reward.name} gratis, minimal belanja ${rupiah(reward.minPurchase)}.`
