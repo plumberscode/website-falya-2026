@@ -90,6 +90,13 @@
   }
 }
 
+/* Falya melayang pelan di ajakan main game (components/home/GameCta.tsx) */
+@keyframes falya-terbang {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 /* =========================================================================
    Tiptap Editor & Blog Article Typography Styles
    ========================================================================= */
