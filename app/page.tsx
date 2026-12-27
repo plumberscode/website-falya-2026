@@ -11,6 +11,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import HomeHero from "@/components/home/HomeHero";
+import GameCta from "@/components/home/GameCta";
 import BestSellerSlider from "@/components/menu/BestSellerSlider";
 import TestimonialSlider from "@/components/testimonials/TestimonialSlider";
 import { Button } from "@/components/ui/button";
@@ -47,7 +48,10 @@ export default async function HomePage() {
       {/* 1. HERO */}
       <HomeHero />
 
-      {/* 2. BEST SELLER SECTION */}
+      {/* 2. AJAKAN MAIN GAME */}
+      <GameCta />
+
+      {/* 3. BEST SELLER SECTION */}
       <section className="py-20 sm:py-24 bg-[#ffffff]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
@@ -78,7 +82,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. SNACK BOX & CORPORATE ACARA */}
+      {/* 4. SNACK BOX & CORPORATE ACARA */}
       <section className="py-20 sm:py-24 bg-[#faf0f4]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           {/* Shadow-only container — no border */}
@@ -174,7 +178,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. CATEGORY CARDS */}
+      {/* 5. CATEGORY CARDS */}
       <section className="py-20 sm:py-24 bg-[#fdfbfc]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="text-center max-w-xl mx-auto mb-12 space-y-1.5">
@@ -277,10 +281,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. TESTIMONI GOOGLE MAPS SLIDER */}
+      {/* 6. TESTIMONI GOOGLE MAPS SLIDER */}
       <TestimonialSlider />
 
-      {/* 6. BRAND VALUES */}
+      {/* 7. BRAND VALUES */}
       <section className="py-20 sm:py-24 bg-[#ffffff]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="text-center max-w-xl mx-auto mb-14 space-y-1.5">
