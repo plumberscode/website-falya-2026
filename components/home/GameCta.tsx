@@ -15,7 +15,7 @@ const PHOTOS: Record<number, { src: string; alt: string }> = {
   35: { src: "/images/2026/risol-mozza-2026.webp", alt: "Risol mozza Falya di atas piring putih" },
 };
 
-const SCENE_SIZES = "(min-width: 728px) 680px, 100vw";
+const SCENE_SIZES = "(min-width: 1200px) 680px, (min-width: 1024px) 58vw, 100vw";
 
 function sceneImage(name: string, width: number, height: number) {
   return getImageProps({
@@ -40,7 +40,7 @@ export default function GameCta() {
       aria-labelledby="game-cta-title"
       className="bg-[#fff8ef] py-14 sm:py-20 lg:pt-26 lg:pb-22"
     >
-      <div className="mx-auto max-w-[728px] lg:max-w-[1200px] px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-x-14">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-x-14">
         <div className="lg:self-end">
           <span className="text-xs font-bold uppercase tracking-widest text-[#a82868] block mb-3 lg:mb-4">
             Game Falya Terbang
@@ -81,7 +81,7 @@ export default function GameCta() {
               alt="Falya terbang dengan ransel jet berisi mayo"
               width={569}
               height={815}
-              sizes="(min-width: 640px) 230px, 36vw"
+              sizes="(min-width: 1024px) 230px, 36vw"
               className="absolute left-[13%] -top-[11%] w-[36%] sm:left-[17%] sm:-top-[12%] sm:w-[33%] h-auto motion-safe:animate-[falya-terbang_3.2s_ease-in-out_infinite]"
             />
           </div>
@@ -101,7 +101,7 @@ export default function GameCta() {
                       src={withImageVersion(PHOTOS[reward.score].src)}
                       alt={PHOTOS[reward.score].alt}
                       fill
-                      sizes="(min-width: 640px) 210px, 33vw"
+                      sizes="(min-width: 1024px) 210px, 33vw"
                       className="object-cover"
                     />
                   )}
